@@ -1,0 +1,23 @@
+{
+  "request": {
+    "id": "R01",
+    "messages": [
+      "Quisiera 3 piezas HX-014L para reponer existencias."
+    ]
+  },
+  "proposal": {
+    "id": "R01",
+    "status": "normal",
+    "lines": [
+      {
+        "code": "HX-014L",
+        "quantity": "3",
+        "unit": "piezas",
+        "material": null,
+        "gauge": null,
+        "width": null,
+        "length": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Partes con evidencia · Mesa de cotización</title>
+<meta name="description" content="Inspecciona una solicitud de refacciones o lámina y detecta cantidades, claves parecidas, tarifas sin vigencia y renglones que compiten por la misma existencia.">
+<link rel="stylesheet" href="parts.css">
+<script type="module" src="ui.js"></script>
+</head>
+<body>
+<header>
+  <div class="strip top">
+    <a class="brand" href="#expediente"><svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M20 1 37 11v18L20 39 3 29V11Zm0 10a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z"/></svg>Partes con evidencia</a>
+    <div class="note">Taller virtual <span>/</span> Datos ficticios</div>
+  </div>
+</header>
+<main class="strip" id="expediente">
+  <div class="hero">
+    <div>
+      <p class="tag">MESA DE VENTAS &nbsp; / &nbsp; 39 SOLICITUDES</p>
+      <h1>Antes de cotizar</h1>
+      <p>Comprueba la pieza, la cantidad y la tarifa. Un renglón dudoso detiene el importe completo.</p>
+    </div>
+    <div class="tools">
+      <label>Solicitud<select id="ticket" aria-label="Solicitud"></select></label>
+      <label>Corte de precios<select id="day">
+        <option value="2026-12-15">15 dic 2026</option><option value="2026-11-30">30 nov 2026</option><option value="2027-01-01">01 ene 2027</option>
+      </select></label>
+    </div>
+  </div>
+  <nav aria-label="Escenarios" id="alternatives">
+    <button data-ticket="R12">Dos piezas</button>
+    <button data-ticket="X01">Cero o letra O</button>
+    <button data-ticket="X03">Clave repetida</button>
+    <button data-ticket="L04">Kilos y hojas</button>
+    <button data-ticket="L10">Dos calibres</button>
+    <button data-ticket="R03">Corrección</button>
+    <button data-ticket="R07">Tarifa vencida</button>
+  </nav>
+  <div class="paper">
+    <div class="stub"><b id="order">SOLICITUD R12</b><span id="family"></span><span class="stubend" id="how"></span></div>
+    <div class="topgrid">
+      <section class="message">
+        <h2>Mensaje original</h2><div id="messages"></div>
+        <p id="evidence" role="status">Elige un campo subrayado para ver su origen.</p>
+      </section>
+      <section class="result" aria-live="polite">
+        <h2 id="badge">Importe para revisión</h2>
+        <div id="sum"></div><p id="summary"></p>
+      </section>
+    </div>
+    <div class="area">
+      <div class="line"><h2>Partidas detectadas</h2>
+        <div role="group" aria-label="Método de lectura" class="seg"><button id="model" aria-pressed="true">IA guardada</button><button id="simple" aria-pressed="false">Primera coincidencia</button></div>
+      </div>
+      <div id="list"></div>
+      <div class="details">
+        <section>
+          <h2>Próximo paso</h2>
+          <ul id="reasons"></ul>
+        </section>
+        <div id="control">
+          <label id="stockLabel" for="stock"></label>
+          <div class="step"><button id="minus" aria-label="Quitar una unidad">−</button>
+            <input type="number" id="stock" step="1" min="0" max="999" inputmode="numeric">
+            <button id="plus" aria-label="Agregar una unidad">+</button></div>
+          <p>Simula una existencia distinta para esta solicitud. No modifica el catálogo.</p>
+        </div>
+      </div>
+    </div>
+    <div class="stub foot">
+      <span>Solo cálculo interno · Sin impuestos ni flete</span>
+      <button id="reset">Restablecer caso ↺</button>
+    </div>
+  </div>
+  <section class="learn">
+    <h2>Prueba la coincidencia</h2>
+    <p>Elegí dos códigos que se leen casi igual. En X01 se piden los dos. En X03 se repite una referencia y la suma de dos renglones supera la existencia. Nada se reserva ni se envía.</p>
+    <details><summary>Comparar los 11 registros del catálogo</summary><div id="catalog"></div></details>
+    <details><summary>Probar un mensaje de una sola partida</summary>
+      <p>Solo se usa una regla sencilla en el navegador. Mantén los datos ficticios. El cálculo requiere verificación humana.</p>
+      <div class="example"><label>Tipo <select id="kind"><option value="R">Componente</option><option value="L">Lámina</option></select></label>
+      <label>Mensaje <input type="text" id="trial" value="2 piezas CO-09" maxlength="150" autocomplete="off" spellcheck="false"></label>
+      <button id="go">Comprobar</button></div>
+      <p id="answer" role="status"></p>
+    </details>
+    <details><summary>Qué indica la comparación con IA</summary>
+      <p>Una IA leyó 27 ejemplos iniciales y 12 de un segundo lote sin ver las respuestas. Guardé sus propuestas para que puedas inspeccionarlas. Coincidió con la clave en 38 de los 39 casos completos. En R10 prefirió omitir una referencia incompleta. Ambas lecturas detienen el precio.</p>
+      <p>La regla de primera coincidencia solo leyó la primera partida del primer mensaje. Coincidió en 18 de 39 casos. En el segundo lote todas las solicitudes requieren revisión bajo los supuestos elegidos. La comparación no mide ventas, precisión en producción ni ahorro de tiempo.</p>
+    </details>
+  </section>
+  <footer><strong>Partes con evidencia</strong><a href="#expediente">Volver a la solicitud ↑</a></footer>
+</main>
+<noscript>Activa JavaScript para revisar las solicitudes locales.</noscript>
+</body>
+</html>

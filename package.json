@@ -1,0 +1,13 @@
+{
+  "name": "partes-con-evidencia",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "audit": "node audit.js"
+  }
+}
