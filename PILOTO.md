@@ -24,6 +24,8 @@ Son ejemplos de redacción. Ninguno se envía.
 
 ## Cómo decidir si vale la pena
 
+[Ensaya una captura ficticia](https://erickhdez616.github.io/partes-con-evidencia/valor/?mode=example), revisa el [protocolo](VALOR.md) y, con permiso, abre un [registro en blanco](https://erickhdez616.github.io/partes-con-evidencia/valor/?mode=study). La página acepta solo segundos enteros y estados de calidad. Exporta el CSV antes de cerrar. El orden alterna para repartir el efecto de conocer el caso.
+
 En un piloto autorizado, elegiría solicitudes ya cerradas y sin datos personales. La persona responsable fijaría primero la clave, unidad, tarifa, estado y motivo correctos. Separaría los casos en simples, ambiguos y de varias líneas, con una parte reservada para evaluación.
 
 Mediría minutos hasta un borrador revisado, aclaraciones necesarias, pedidos con información incompleta que obtuvieron importe por error y costo de mantener el catálogo. Un tiempo menor acompañado por más errores de precio exige detener esa vía. Si un formulario con campos obligatorios obtiene resultados equivalentes y cuesta menos, elegiría el formulario.

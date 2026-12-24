@@ -52,6 +52,14 @@ La tarifa de R07 venció el 1 de diciembre. Al 1 de enero ya no había tarifas v
 
 También pregunté qué cambiaría al cubrir solo los faltantes de inventario. En el corte de diciembre se habilitarían R04, X01 y X03, para un total de 11 de 39. El ensayo reinicia el catálogo para cada solicitud. No demuestra que se puedan surtir las tres al mismo tiempo. En enero ese cambio habilitó cero importes.
 
+## ¿Cuándo conviene cambiar de método?
+
+[Compara costos y tiempos](https://erickhdez616.github.io/partes-con-evidencia/valor/) · [Repite los 39 casos](https://erickhdez616.github.io/partes-con-evidencia/valor/?mode=quotes) · [English version](https://erickhdez616.github.io/partes-con-evidencia/valor/?lang=en) · [Fórmulas y diseño de prueba](VALOR.md)
+
+Probé un supuesto favorable. Si 4 de 20 pedidos ahorraran cinco minutos, con 40 pedidos al mes, una hora de $150 MXN y 50 % de tiempo aprovechable, el valor de tres meses sería $150 MXN. Una revisión extra de un minuto en cada pedido lo anularía. El registro de 20 parejas permite reemplazar el supuesto por tiempos completos. Un error en cualquiera de los métodos detiene el cálculo.
+
+La comparación de 39 solicitudes reproduce cuántos borradores cambiaron y deja variar el tiempo supuesto. No toma los dos importes adicionales de diciembre como una medición de productividad.
+
 ## Cómo revisar las pruebas
 
 Utilicé JavaScript con Node.js 22 y un segundo cálculo independiente en Python 3.11 con decimales. No requiere paquetes de terceros. Desde la carpeta del proyecto se puede ejecutar lo siguiente.
@@ -60,6 +68,7 @@ Utilicé JavaScript con Node.js 22 y un segundo cálculo independiente en Python
 node --test test/*.test.js
 node audit.js
 node audit.js --cuts
+python verify_value.py
 node inspect.js R12 model 2026-12-15
 node inspect.js R12 first 2026-12-15
 node inspect.js X01 model 2026-12-15 --stock C0-09 4
