@@ -18,6 +18,14 @@ export function mm(raw) {
   return numerator%base===0&&numerator>0&&numerator/base<=100000?numerator/base:null
 }
 
+/** Assign stock in a local copy for one what-if test. Never pool similar codes. */
+export function withStock(catalog,code,stock){
+  if(!Array.isArray(catalog)||typeof code!=='string'||!code||catalog.filter(p=>p.code===code).length!==1)
+    throw new RangeError('Expected one exact catalog code')
+  if(!Number.isSafeInteger(stock)||stock<0||stock>999)throw new RangeError('Stock must be 0 to 999')
+  return catalog.map(p=>p.code===code?{...p,stock}:p)
+}
+
 export function tariff(product,when){
   if(!dates(when)||!Array.isArray(product?.prices))return null
   if(product.prices.some(p=>!dates(p.from)||!dates(p.until)||p.from>=p.until||

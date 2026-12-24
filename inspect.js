@@ -1,12 +1,11 @@
 import {readFileSync} from 'node:fs'
-import {check,firstMatch} from './docs/quote.js'
+import {check,firstMatch,withStock} from './docs/quote.js'
 import {catalog,requests,proposals} from './docs/data.js'
 
-const [job,mode='model',date='2026-12-15']=process.argv.slice(2)
-if(!job||!['model','first'].includes(mode)) {
-  console.error('node inspect.js R12 model 2026-12-15 | node inspect.js - model < example.json')
-  process.exitCode=2
-}else{
+function inspect(args){
+  const [job,mode='model',date='2026-12-15',...flags]=args
+  if(!job||!['model','first'].includes(mode))
+    throw new Error('Use node inspect.js X03 model 2026-12-15 [--stock HX-014R 5] or node inspect.js - model')
   let request,proposal
   if(job==='-') {
     const raw=readFileSync(0,'utf8').replace(/^\uFEFF/,'')
@@ -20,6 +19,22 @@ if(!job||!['model','first'].includes(mode)) {
   }
   if(!request)throw new Error('Unknown example')
   if(mode==='first')proposal=firstMatch(request)
-  const result=check(request,proposal,catalog,{asOf:date})
-  console.log(JSON.stringify({id:request.id,asOf:date,currency:'MXN',amounts:'cents',...result},null,2))
+  const base=check(request,proposal,catalog,{asOf:date})
+  const meta={id:request.id,asOf:date,currency:'MXN',amounts:'cents'}
+  if(!flags.length)return {...meta,...base}
+  const [flag,code,n]=flags
+  if(flags.length!==3||flag!=='--stock'||!/^(0|[1-9]\d{0,2})$/.test(n))
+    throw new Error('Use --stock CODE QUANTITY with a whole number from 0 to 999')
+  const target=base.lines.find(line=>line.code===code&&line.stock!==null&&line.requested!==null)
+  if(!target)throw new Error('Choose a code with a known quantity and matching unit in this request')
+  const simulatedStock={code,original:target.stock,available:Number(n)}
+  const local=withStock(catalog,code,simulatedStock.available)
+  return {...meta,simulatedStock,...check(request,proposal,local,{asOf:date})}
+}
+
+try{
+  console.log(JSON.stringify(inspect(process.argv.slice(2)),null,2))
+}catch(error){
+  console.error(error instanceof SyntaxError?'Invalid JSON example':error.message)
+  process.exitCode=2
 }

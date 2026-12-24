@@ -1,5 +1,5 @@
 import {requests,catalog,proposals} from './data.js'
-import {check,firstMatch,tariff} from './quote.js'
+import {check,firstMatch,tariff,withStock} from './quote.js'
 const by=id=>document.getElementById(id)
 const put=(id,text)=>{by(id).textContent=text}
 const node=(tag,text,cls='')=>{const n=document.createElement(tag);n.textContent=text;n.className=cls;return n}
@@ -100,10 +100,12 @@ function displayRows(data){
   line.append(cell('Catálogo',row.code??'Sin coincidencia',row.title,row.code?'':'risk'))
   const n=row.requested
   const held=row.issues.includes('stock')
+  const shortage=held&&Number.isSafeInteger(row.stock)?n-row.stock:null
   const split=n!==null&&Number(row.input.quantity)!==n
   const repeated=row.code&&seen.has(row.code)&&n!==null&&split
   if(repeated)line.append(cell('Pedido / stock','Ya sumado','En la primera fila de esa clave'))
-  else line.append(cell('Pedido / stock',n===null||row.stock===null?'—':n+' / '+row.stock,held?'Faltan '+(n-row.stock)+(split?' en total':''):split?'Total por clave':'',held?'risk':''))
+  else if(held&&(!Number.isSafeInteger(row.stock)||row.stock<0))line.append(cell('Pedido / stock','—','Revisa la existencia','risk'))
+  else line.append(cell('Pedido / stock',n===null||row.stock===null?'—':n+' / '+row.stock,held?(shortage===1?'Falta 1':'Faltan '+shortage)+(split?' en total':''):split?'Total por clave':'',held?'risk':''))
   if(row.code&&n!==null)seen.add(row.code)
   line.append(cell('Precio unitario',money(row.unitPrice),row.revision?'Tarifa '+row.revision:'Sin tarifa','price'))
   line.append(cell('Importe',money(row.subtotal),row.issues.length?'Revisar':'','price'))
@@ -123,10 +125,11 @@ function catalogView(){
 }
 function draw(){
  const transformed=how()
- const available=catalog.map(p=>p.code===product?{...p,stock:by('stock').valueAsNumber}:p)
- let data=check(get(),transformed,available,{asOf:today()})
- const invalid=product!==null&&(!by('stock').validity.valid||by('stock').value==='')
- if(invalid){data=check(get(),transformed,available.map(p=>p.code===product?{...p,stock:-1}:p),{asOf:today()})}
+ const input=by('stock')
+ const invalid=product!==null&&(!input.validity.valid||input.value==='')
+ const available=invalid?catalog.map(p=>p.code===product?{...p,stock:null}:p):
+   product?withStock(catalog,product,input.valueAsNumber):catalog
+ const data=check(get(),transformed,available,{asOf:today()})
  const ordered=reasonOrder.filter(x=>data.reasons.includes(x))
  const good=data.state==='review'
  put('order','SOLICITUD '+id)
