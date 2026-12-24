@@ -12,7 +12,7 @@ Construí esta mesa para revisar ese tipo de solicitud antes de comunicar un imp
 
 | Caso | Cómo probarlo | Qué debería pasar |
 |---|---|---|
-| R12 | Compara la IA guardada con la primera coincidencia. | El mensaje completo suma $1,712.00 MXN. La lectura parcial omite una pieza y detiene el importe. |
+| R12 | Compara la IA guardada con la primera coincidencia. | El mensaje completo suma $1,712.00 MXN. La lectura parcial omite la segunda partida de dos piezas `CO-09` y detiene el importe. |
 | X01 | Compara `CO-09` y `C0-09`. | Cada código tiene su propio precio y existencia. Ninguno sustituye al otro. |
 | X03 | Cambia la existencia de la derecha a 5 y luego a 7. | El faltante de dos se muestra una sola vez. Con siete se habilita un cálculo interno de $2,474.25 MXN. |
 | L04 | Pide kilos de un material que solo figura por hoja. | El sistema pide confirmar la presentación y evita comparar unidades incompatibles. |
