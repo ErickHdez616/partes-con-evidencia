@@ -1,7 +1,7 @@
-:root{--ink:#172b30;--dark:#17282a;--edge:#d4d9d1;--surface:#fafbf7;--lime:#dcfa70;--quiet:#536465;--accent:#175947;--alert:#a5490a;--warm:#ffedcb}
+:root{--ink:#0f2c44;--dark:#0a2c4a;--edge:#c8d5df;--surface:#ffffff;--lime:#86ecff;--quiet:#465f72;--accent:#075081;--alert:#a5490a;--warm:#ffedcb}
 *{box-sizing:border-box}
 html{scroll-padding-top:18px}
-body{margin:0;background:#e9ede4;color:var(--ink);font:16px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+body{margin:0;background:#eef4fa;color:var(--ink);font:16px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 a,button,summary{cursor:pointer}
 a{color:var(--accent);text-underline-offset:4px;font-weight:650}
 button,input,select{color:inherit;font:inherit;min-width:0;max-width:100%;min-height:43px;border:1px solid #9aaba0;border-radius:9px;background:var(--surface);padding:8px 13px}
@@ -25,7 +25,7 @@ nav button{border-color:var(--ink);background:transparent;border-radius:24px;pad
 h1,h2,h3,p{margin:0}
 .kicker{font:650 12px/1.55 ui-monospace,Consolas,monospace;letter-spacing:.095em;text-transform:uppercase;color:var(--accent)}
 h1{font-size:clamp(34px,4.4vw,57px);line-height:1.04;letter-spacing:-.053em;margin:9px 0 13px;font-weight:700}
-.lede{font-size:clamp(16px,1.5vw,18px);color:#3e5252;max-width:840px}
+.lede{font-size:clamp(16px,1.5vw,18px);color:#364d60;max-width:840px}
 .tabs{margin-top:21px;gap:7px}
 .tabs button{border-radius:40px}
 h2{font-size:clamp(22px,2vw,27px);font-weight:690;line-height:1.15;letter-spacing:-.04em}
@@ -63,7 +63,7 @@ hr{border:none;border-bottom:1px dashed #b1bdb3;margin:18px 0}
 .target{display:flex;align-items:center;gap:4px 15px;padding:18px 0;border:none;flex-wrap:wrap}
 .target strong{color:var(--lime);font-size:clamp(24px,7.3cqi,32px);font-weight:650;line-height:1.1;letter-spacing:-.03em}
 .target span{max-width:210px}
-#result p{margin-top:auto;color:#c4d1cb;font-size:15px}
+#result p{margin-top:auto;color:#b2c6d4;font-size:15px}
 #result.blocked .kicker{color:#ffce91}
 #result.blocked p,#result a{margin-top:16px}
 #issue:not(:empty),.flagged{background:var(--warm);color:#703608}
@@ -82,11 +82,11 @@ summary{padding:16px 0 4px;color:var(--accent);font-weight:650}
 table{border-collapse:collapse;width:100%;min-width:540px}
 td,th{padding:7px 13px;border-bottom:1px solid var(--edge);text-align:right}
 th:first-child,td:first-child{text-align:left}
-th{background:#eef2e6}
+th{background:#e8f6fd}
 .refs{gap:16px 25px;margin-top:17px}
-#progress{padding:12px 16px;background:#e0edcb;border-radius:12px;margin:20px 0 10px;font-size:15px;font-weight:600}
+#progress{padding:12px 16px;background:#c9eef7;border-radius:12px;margin:20px 0 10px;font-size:15px;font-weight:600}
 #progress.danger{background:var(--warm);color:#703608}
-#progress.incomplete{background:#e9ede5}
+#progress.incomplete{background:#e4f1fa}
 .table-head,.line{display:grid;grid-template-columns:.45fr .9fr .85fr .85fr 1.64fr .84fr;align-items:center;gap:12px;padding:9px 10px}
 .table-head{color:var(--quiet);font-size:14px;font-weight:660}
 .line{border-top:1px solid var(--edge)}
@@ -101,7 +101,7 @@ th{background:#eef2e6}
 .steps>div{border-top:2px solid #bac7bc;padding-top:15px}
 .steps b{color:var(--accent);font-family:ui-monospace,Consolas,monospace}
 h3{font-size:20px;font-weight:680;line-height:1.22;letter-spacing:-.026em;margin-top:8px}
-footer{border-top:1px solid #bcc8bb;padding:23px 0 34px;font-size:15px}
+footer{border-top:1px solid #a8bed0;padding:23px 0 34px;font-size:15px}
 @media(max-width:1040px){
   .grid{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
   .inputs{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -184,3 +184,29 @@ footer{border-top:1px solid #bcc8bb;padding:23px 0 34px;font-size:15px}
   .line,.study h2,.steps>div,#result{break-inside:avoid}
   input,select,.line input,.line select{font-size:12px;min-height:28px;padding:3px}
 }
+
+:root{--focus-color:#b6450b}
+body{font-family:"Segoe UI",Arial,sans-serif}
+header{background:#0a2b47;color:white}header .brand,header nav a{color:white}header .brand svg{color:#92e6fc}header #lang{border-color:#aed3eb;color:white;background:transparent;min-height:37px}
+header :focus-visible{outline-color:#ffc086}header a{display:inline-flex;align-items:center;min-height:30px}
+h1{letter-spacing:-.048em;font-weight:600}
+#setup{position:relative;margin-top:31px}#setup .lede{line-height:1.5;max-width:660px}
+@media(min-width:830px){#setup{padding-right:29%;min-height:158px}#setup:after{content:"";position:absolute;pointer-events:none;right:0;top:0;width:25%;height:100%;background:transparent url(../cero.webp) center center/contain no-repeat;border-radius:9px}}
+@media print{header{color:black;background:white}#setup:after{display:none}#setup{padding-right:0}}
+
+/* Acceso por teclado y pantallas compactas */
+:focus-visible{outline:3px solid var(--focus-color,#156be1);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:0s!important;animation-duration:0s!important;scroll-behavior:auto!important}}
+.refs a,footer a{display:inline-flex;align-items:center;min-height:30px}
+
+@font-face{font-family:Jakarta;src:url(../type/plus-jakarta-sans/plus-jakarta-sans.woff2) format("woff2");font-weight:200 800;font-display:swap}
+body,input,select,button,h1,h2{font-family:Jakarta,Arial,sans-serif}
+body{background:#eef4ff}
+header{background:#f7faff;border-color:#d4dfef}
+header .brand,header nav a,header #lang{color:#102141}
+header .brand svg{color:#183bcb}
+header :focus-visible{outline-color:#183bcb}
+#setup{padding:24px 26% 28px 0;position:relative;isolation:isolate;margin-bottom:9px}
+#setup:after{content:"";position:absolute;right:0;top:0;bottom:0;background:url(../cero.webp) right center/contain no-repeat;width:26%;z-index:-1;pointer-events:none}
+#setup h1{line-height:1.04;font-weight:680}
+@media(max-width:760px){#setup{padding:19px 0 0}#setup:after{top:6px;bottom:auto;width:27%;aspect-ratio:1}#setup h1{max-width:72%;font-size:clamp(29px,6.6vw,44px);margin-bottom:19px}#setup .kicker{max-width:70%}}

@@ -17,7 +17,7 @@ const issue={
   freight:'El volumen exige calcular el flete por separado. Pide la ruta al responsable de envíos.',
   stock:'La cantidad total de una clave excede la existencia disponible. Comprueba faltantes con almacén.',
   quantity:'Falta una cantidad entera entre 1 y 9,999. Confirma cuántas unidades se piden.',
-  material:'Falta el acabado o está fuera del ejemplo. Confírmalo con el solicitante.',
+  material:'Falta el acabado o queda fuera del catálogo. Confírmalo con el solicitante.',
   gauge:'Confirma el calibre antes de buscar una presentación.',
   unit:'La unidad solicitada no coincide con la del catálogo. Pide la equivalencia al proveedor.',
   size:'Confirma ambas medidas y sus unidades, respetando el orden solicitado.',
@@ -56,11 +56,12 @@ function showSource(witness=null,field=null,which=null){
      const {start,end}=witness
      p.replaceChildren(document.createTextNode(msg.slice(0,start)),node('mark',msg.slice(start,end)),document.createTextNode(msg.slice(end)))
    }
+   keepCode(p)
    block.append(p)
  })
  document.querySelectorAll('.literal').forEach(btn=>btn.setAttribute('aria-pressed',String(btn===which)))
- put('evidence',witness?`${roles[field]} · Mensaje ${witness.message+1}, caracteres ${witness.start+1} a ${witness.end}. La coincidencia literal no confirma el contexto.`:
-  'Elige un campo subrayado para ver dónde aparece en el mensaje.')
+ put('evidence',witness?`${roles[field]} · Mensaje ${witness.message+1}, caracteres ${witness.start+1} a ${witness.end}. Verifica la unidad y las correcciones del pedido.`:
+  'Las partidas enlazan cada dato con el mensaje original.')
 }
 function cell(label,main,note,className=''){
  const item=node('div','')
@@ -74,6 +75,7 @@ function displayRows(data){
  for(const heading of ['Texto extraído','Catálogo','Pedido / stock','Precio unitario','Importe'])head.append(node('span',heading))
  list.replaceChildren(head)
  if(!data.lines.length){list.replaceChildren(node('p','No hay partidas disponibles para calcular.'));return}
+ let primaryProof=null
  const positions={}, seen=new Set()
  for(const row of data.lines){
   const line=node('div','','datarow')
@@ -91,7 +93,12 @@ function displayRows(data){
     btn.setAttribute('aria-label','Ver '+roles[f].toLowerCase()+' · '+v)
     if(marks.length){
       btn.setAttribute('aria-pressed','false')
-      btn.onclick=()=>showSource(marks[how().status==='correction'?marks.length-1:Math.min(current,marks.length-1)],f,btn)
+      const evidenceAt=marks[how().status==='correction'?marks.length-1:Math.min(current,marks.length-1)]
+      if(!primaryProof&&f==='code')primaryProof={evidenceAt,f,btn}
+      btn.onclick=()=>{
+        showSource(evidenceAt,f,btn)
+        if(by('messages').getBoundingClientRect().top<0)by('messages').scrollIntoView({block:'center'})
+      }
     }else{btn.disabled=true;btn.append(' ?')}
     evidence.append(btn)
   }
@@ -111,6 +118,7 @@ function displayRows(data){
   line.append(cell('Importe',money(row.subtotal),row.issues.length?'Revisar':'','price'))
   list.append(line)
  }
+ if(primaryProof)showSource(primaryProof.evidenceAt,primaryProof.f,primaryProof.btn)
 }
 function catalogView(){
  const group=by('catalog')
@@ -139,7 +147,7 @@ function draw(){
  by('badge').parentElement.classList.toggle('wait',!good)
  put('sum',good?money(data.total):invalid?'Revisa el stock':ordered.includes('cancel')?'Cancelada':ordered[0]==='stock'?'Falta inventario':'En pausa')
  const changed=product&&catalog.find(p=>p.code===product)?.stock!==by('stock').valueAsNumber
- put('summary',invalid?'Elige una cantidad entera entre 0 y 999.':good?(changed?'Inventario simulado. ':'')+'Cotejo completo. Falta el visto bueno de ventas.':issue[ordered[0]])
+ put('summary',invalid?'Elige una cantidad entera entre 0 y 999.':good?(changed?'Existencia ajustada. ':'')+'Cotejo completo. Falta el visto bueno de ventas.':issue[ordered[0]])
  showSource()
  displayRows(data)
  const steps=by('reasons');steps.replaceChildren()
@@ -194,3 +202,35 @@ by('trial').oninput=()=>put('answer','')
 by('kind').onchange=()=>put('answer','')
 setOptions()
 resetStock()
+
+const refs=[...document.querySelectorAll('[data-sku]')]
+function part(code){
+ const x=catalog.find(p=>p.code===code)
+ const amount=tariff(x,'2026-12-15').cents
+ by('fitting').dataset.type=code==='C0-09'?'cero':'letra'
+ for(const b of refs)b.setAttribute('aria-pressed',String(code===b.dataset.sku))
+ const amountLabel=money(amount)+' MXN'
+ by('cost').replaceChildren(node('span',x.title),node('strong',amountLabel),node('small','por pieza al 15 dic 2026'))
+}
+for(const b of refs)b.addEventListener('click',()=>part(b.dataset.sku))
+by('both').addEventListener('click',()=>{
+ choose('X01')
+ by('expediente').focus({preventScroll:true})
+})
+part('CO-09')
+if(requests.some(r=>r.id===selected)){
+ by('fitting').hidden=true
+ const h=document.createElement('h1'),sub=document.querySelector('.hero h2')
+ h.textContent=sub.textContent
+ sub.replaceWith(h)
+}
+// Keep the catalogue key in one piece without changing the quote's character offsets.
+function keepCode(para){
+ const texts=document.createTreeWalker(para,NodeFilter.SHOW_TEXT)
+ const parts=[]
+ for(let n=texts.nextNode();n;n=texts.nextNode())parts.push(n)
+ for(const n of parts){
+   const chunks=n.data.split(/(\b[A-Z0-9]{2}-[A-Z0-9]+(?:\/[A-Z]+)?\b)/g)
+   if(chunks.length>1)n.replaceWith(...chunks.map((s,i)=>i%2?node('span',s,'partref'):document.createTextNode(s)))
+ }
+}

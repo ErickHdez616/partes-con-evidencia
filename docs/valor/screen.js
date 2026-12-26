@@ -59,7 +59,7 @@ function render(){
   const text=(id,v)=>el(id).textContent=v
   document.documentElement.lang=en?'en':'es-MX'
   const brand=t('Partes con evidencia','Parts desk')
-  const title=t('¿Conviene el cambio?','Is the change worth it?')
+  const title=t('Costo de automatizar','Cost of automation')
   document.title=title+' · '+brand
   text('brand',brand)
   text('to-method',t('Método','Method'))
@@ -67,13 +67,13 @@ function render(){
   el('lang').lang=t('en','es')
   const decks=[
     ['4 de 20','4 of 20'],['20 de 20','20 of 20'],['Un minuto extra','One more minute'],
-    ['39 solicitudes','39 requests'],['Ensayo ficticio','Sample trial'],['Tu registro','Your trial']
+    ['39 solicitudes','39 requests'],['Tiempos supuestos','Assumed times'],['Tu registro','Your log']
   ]
   const freq=paired()?'':traceMode()?['minutes','review']:['helped','minutes','review']
   const sample=mode==='example'
   el('desk').innerHTML=`
     <section id="setup">
-      <p class="kicker">${t('Cotizaciones  /  Prueba de tres meses','Quotes  /  Three-month test')}</p>
+      <p class="kicker">${t('Cotizaciones  /  Horizonte de tres meses','Quotes  /  Three-month horizon')}</p>
       <h1>${title}</h1>
       <p class="lede">${t('Compara la automatización con una hoja sencilla. ¿Cuántos pedidos necesitan una aclaración y cuánto tiempo extra exige revisar cada uno?','Compare automation with a simple worksheet. How many orders need clarification, and how much extra time does each review take?')}</p>
       <div class="tabs" role="group" aria-label="${t('Punto de partida','Starting point')}">
@@ -82,9 +82,9 @@ function render(){
     </section>
     <div class="grid">
       <article class="config">
-       <div class="title"><h2>${paired()?t(sample?'Ensayo de ejemplo':'Prueba por parejas',sample?'Illustrative trial':'Paired trial'):traceMode()?t('Resultados de la mesa','Quote desk results'):t('Supuestos de trabajo','Working assumptions')}</h2>
+       <div class="title"><h2>${paired()?t(sample?'Costos con tiempos supuestos':'Medición por pares',sample?'Costs at assumed times':'Paired measurements'):traceMode()?t('Resultados de la mesa','Quote desk results'):t('Supuestos de trabajo','Working assumptions')}</h2>
        <button class="link" id="reset">${t('Restablecer costos y volumen','Reset costs and volume')}</button></div>
-       ${paired()?`<p class="summary">${sample?t('Tiempos ficticios con mejoras y retrocesos. Cambia la revisión de un caso para comprobar el bloqueo.','Fictional times with both gains and losses. Change one quality check to test a hold.'):t('Completa las dos duraciones y verifica la calidad en cada par. No registres nombres ni identificadores reales.','Enter both times and check quality for each pair. Do not enter names or real identifiers.')}</p><a href="#sheets" class="action">${t('Ir al registro de 20 pares','Go to 20 paired runs')} ↓</a>`:''}
+       ${paired()?`<p class="summary">${sample?t('Asigné tiempos a 20 pares de pedidos. Un error en cualquiera de las dos respuestas detiene la comparación.','I assigned times to 20 pairs of orders. An incorrect answer on either side stops the comparison.'):t('Completa las dos duraciones y verifica la calidad en cada par. No registres nombres ni identificadores reales.','Enter both times and check quality for each pair. Do not enter names or real identifiers.')}</p><a href="#sheets" class="action">${t('Ir al registro de 20 pares','Go to 20 paired runs')} ↓</a>`:''}
        ${traceMode()?`<div class="trace"><label>${t('Fecha de tarifas','Price date')}<select id="cut">${dates.map(d=>`<option ${cut===d?'selected':''}>${d}</option>`).join('')}</select></label><div id="ledger"></div></div>`:''}
        ${paired()?'':`<div class="inputs frequency">${freq.map(field).join('')}</div>
          <div id="dots" aria-hidden="true"></div>
@@ -102,17 +102,17 @@ function render(){
       <p class="kicker">${t('Cómo comprobarlo','How to verify')}</p>
       <h2>${t('Primero mide el trabajo que permanece','Start with work that remains')}</h2>
       <div class="steps">
-       <div><b>01</b><h3>${t('Acuerda la respuesta','Define the right answer')}</h3><p>${t('Usa 20 pedidos de prueba. Antes de cronometrar, fija con el responsable la clave, la unidad, el motivo de pausa y el importe esperado.','Choose 20 test orders. Before timing, agree on the code, unit, reason to hold and expected amount with a reviewer.')}</p></div>
-       <div><b>02</b><h3>${t('Alterna el orden','Alternate the order')}</h3><p>${t('Incluye captura, revisión y correcciones. Alterna qué método se usa primero. Una diferencia importante entre grupos exige repetir el ejercicio con casos nuevos.','Include entry, review and corrections. Alternate which method goes first. A large difference between groups calls for a repeat on new cases.')}</p></div>
+       <div><b>01</b><h3>${t('Acuerda la respuesta','Define the right answer')}</h3><p>${t('Selecciona 20 pedidos sin datos personales. Antes de cronometrar, fija con el responsable la clave, la unidad, el motivo de pausa y el importe esperado.','Choose 20 de-identified orders. Before timing, agree on the code, unit, reason to hold and expected amount with a reviewer.')}</p></div>
+       <div><b>02</b><h3>${t('Alterna el orden','Alternate the order')}</h3><p>${t('Incluye captura, revisión y correcciones. Alterna qué método se usa primero. Una diferencia importante entre grupos exige repetir la medición con casos nuevos.','Include entry, review and corrections. Alternate which method goes first. A large difference between groups calls for a repeat on new cases.')}</p></div>
        <div><b>03</b><h3>${t('Revisa la calidad','Check quality')}</h3><p>${t('Si cambia el precio o aparece un importe sin respaldo, detén la comparación. Conserva los casos lentos y los errores. Repite con un lote nuevo antes de decidir.','If a price changes or an unsupported amount appears, stop. Keep slower cases and errors. Repeat on a new batch before making a decision.')}</p></div>
       </div>
       <details><summary>${t('De los minutos al punto de equilibrio','From minutes to break-even volume')}</summary>
-      <p>${t('Tiempo neto por pedido en segundos = fracción que mejora × minutos ahorrados × 60 menos segundos de revisión en todos los pedidos. En el registro uso directamente la diferencia media entre los tiempos completos.','Net seconds per order = fraction helped × minutes saved × 60 minus review seconds on every order. In a paired trial I use the mean difference between complete times directly.')}</p>
+      <p>${t('Tiempo neto por pedido en segundos = fracción que mejora × minutos ahorrados × 60 menos segundos de revisión en todos los pedidos. En el registro uso directamente la diferencia media entre los tiempos completos.','Net seconds per order = fraction helped × minutes saved × 60 minus review seconds on every order. In a paired comparison I use the mean difference between complete times directly.')}</p>
       <p>${t('Aplico el porcentaje aprovechable solo al tiempo ganado. Multiplico los segundos efectivos por el costo por hora y por tres veces el volumen mensual, y divido entre 3,600. Resto la inversión inicial y tres meses de soporte. Comparo las cantidades sin redondear y muestro centavos.','The reuse percentage only discounts gains. Multiply effective seconds by hourly cost and three times the monthly volume, then divide by 3,600. Subtract setup and three months of support. Comparisons use unrounded values. Displayed amounts are rounded to cents.')}</p>
       <p>${t('El mínimo es el menor número entero positivo de pedidos al mes que cubre el costo con una mejora positiva. Si cuesta más tiempo o el aprovechamiento es cero, aumentar el volumen no justifica el cambio. No incluyo impuestos, financiamiento ni beneficios de calidad sin medir.','The target is the smallest positive monthly order count covering cost with a positive gain. Higher volume cannot justify a time loss or zero reuse. Taxes, financing and unmeasured quality improvements are excluded.')}</p></details>
     </section>
     <footer><a href="../?case=L04">${t('Caso de kilos y hojas','Weight or sheets · ES')}</a>
-    <a href="${baseUrl}VALOR.md">${t('Fórmulas y pruebas','Method and checks')}</a>
+    <a href="${baseUrl}VALOR.md">${t('Fórmulas y criterios','Method and checks')}</a>
     <a href="#setup">${t('Volver arriba','Back to top')} ↑</a></footer>`
   for(const f of document.querySelectorAll('[data-key]'))f.value=inputs[f.dataset.key]
   if(paired())for(const f of document.querySelectorAll('[data-row]'))f.value=records[mode][f.dataset.row][f.dataset.col]
@@ -134,10 +134,10 @@ function worksheet(){
   const sample=mode==='example'
   const gradeTitle=t('Calidad','Quality')
   const before=t('Hoja','Sheet')
-  const after=t('Propuesta','Trial')
-  const labels=[t('Sin revisar','Not checked'),t('Ambas correctas','Both correct'),t('Error en la hoja','Sheet error'),t('Error en la propuesta','Trial error'),t('Error en ambas','Both incorrect')]
+  const after=t('Propuesta','Proposal')
+  const labels=[t('Sin revisar','Not checked'),t('Ambas correctas','Both correct'),t('Error en la hoja','Sheet error'),t('Error en la propuesta','Proposal error'),t('Error en ambas','Both incorrect')]
   const entry=(i,k,txt)=>`<label><span>${txt} · s</span><input autocomplete="off" inputmode="numeric" maxlength="4" data-row="${i}" data-col="${k}" aria-label="${txt} ${pad(i+1)} · ${t('segundos','seconds')}"></label>`
-  return `<section id="sheets" class="study"><div class="title"><h2>${sample?t('Tiempos inventados','Fictional times'):t('Tu registro temporal','Your temporary log')}</h2><button id="csv">${t('Exportar 20 pares','Export 20 pairs')} · CSV</button></div>
+  return `<section id="sheets" class="study"><div class="title"><h2>${sample?t('Tiempos supuestos','Assumed times'):t('Tu registro temporal','Your temporary log')}</h2><button id="csv">${t('Exportar 20 pares','Export 20 pairs')} · CSV</button></div>
     <p>${t('Cronometra hasta el resultado revisado, incluidas las correcciones. Usa entre 1 y 7,200 segundos por método. Evalúa los dos resultados frente a la referencia.','Time each method through the reviewed result including corrections. Enter 1 to 7,200 seconds per method. Check both outcomes against the reference.')}</p>
     <p>${t('Cada registro vive solo en esta pestaña. Recargar o salir borra los cambios. El archivo conserva folios anónimos, orden, tiempos y evaluación. No anotes información personal.','Each log lives only in this tab. Reloading or leaving clears edits. The file contains anonymous numbers, order, times and quality. Do not enter personal data.')}</p>
     <div id="progress" role="status"></div>
@@ -153,7 +153,7 @@ function worksheet(){
 }
 function explainTrace(){
   return `<section class="study"><h2>${t('Un borrador extra no mide minutos','One more draft is not a time measurement')}</h2>
-  <p>${t('Vuelvo a calcular las 39 solicitudes ficticias con el catálogo original y dos lecturas. La primera busca una sola partida. La segunda usa propuestas de IA guardadas. Cada solicitud empieza con la misma disponibilidad.','This reruns 39 fictional requests against the original catalog. The baseline looks for a single line in the first message. Its comparator uses saved AI proposals. Each request starts with the same stock.')}</p>
+  <p>${t('Vuelvo a calcular las 39 solicitudes que preparé con el catálogo original y dos lecturas. La primera busca una sola partida. La segunda usa propuestas de IA guardadas. Cada solicitud empieza con la misma disponibilidad.','This reruns 39 prepared requests against the original catalog. The baseline looks for a single line in the first message. Its comparator uses saved AI proposals. Each request starts with the same stock.')}</p>
   <p>${t('Para ilustrar el costo, supongo que solo se gana tiempo en los casos que pasan de pausa a borrador. Ni esa relación ni los minutos se midieron. Con los precios de enero no aparece ningún nuevo borrador.','For this scenario only, assume that time is saved on requests that switch from hold to draft. Neither that link nor the time was measured. January prices yield no new drafts.')}</p>
   <div class="refs"><a href="../?case=R12">R12</a><a href="../?case=L10">L10</a><a href="../?case=R07">R07</a><a href="${baseUrl}audit.js">${t('Repetir el contraste','Reproduce the comparison')}</a></div></section>`
 }
@@ -266,16 +266,16 @@ function refresh(){
     return hold(t('Revisa los datos','Check the inputs'),err)
   }
   if(pairs&&!pairs.stats.batch){
-    return pairs.stats.state==='hold'?hold(t('Revisa la calidad','Quality review required'),pairs.summary+'. '+t('Llegar antes a una respuesta incorrecta impide comparar tiempos. Verifica el resultado y repite la prueba.','A faster incorrect answer prevents a fair comparison. Check the result and repeat the trial.')):
+    return pairs.stats.state==='hold'?hold(t('Revisa la calidad','Quality review required'),pairs.summary+'. '+t('Llegar antes a una respuesta incorrecta impide comparar tiempos. Verifica el resultado y repite la medición.','A faster incorrect answer prevents a fair comparison. Check the result and repeat the comparison.')):
     hold(t('Faltan pares','Missing pairs'),pairs.summary+'. '+t('El valor aparece al revisar las 20 parejas. Incluye en ambos métodos todos los segundos de verificación.','The estimate appears after all 20 pairs are checked. Include all review time in both methods.'))
   }
-  if(draft&&(draft.removed.length||draft.different.length||draft.n!==39))return hold(t('Cambió la prueba','The sample changed'),t('Revisa las salidas de la mesa antes de usar su frecuencia.','Check the desk outcomes before using their frequency.'))
+  if(draft&&(draft.removed.length||draft.different.length||draft.n!==39))return hold(t('Cambió la lista','The order set changed'),t('Revisa las salidas de la mesa antes de usar su frecuencia.','Check the desk outcomes before using their frequency.'))
   const batch=pairs?pairs.stats.batch:draft?perBatch(draft.n,draft.extra.length,cfg.minutes,cfg.review):forecast(cfg)
   const out=cost(batch,cfg)
   let context=''
   if(pairs){
     const {byOrder,gains,ties,losses}=pairs.stats
-    context=t(`Con mejora, ${gains}. Sin cambio, ${ties}. Con demora, ${losses}. Diferencia acumulada cuando la hoja fue primero, ${numeric(byOrder.sheet)} s. Con la propuesta primero, ${numeric(byOrder.trial)} s.`,`${gains} faster, ${ties} tied, ${losses} slower. Total time saved with the sheet first was ${numeric(byOrder.sheet)} s. With the trial first it was ${numeric(byOrder.trial)} s.`)
+    context=t(`Con mejora, ${gains}. Sin cambio, ${ties}. Con demora, ${losses}. Diferencia acumulada cuando la hoja fue primero, ${numeric(byOrder.sheet)} s. Con la propuesta primero, ${numeric(byOrder.trial)} s.`,`${gains} faster, ${ties} tied, ${losses} slower. Total time saved with the sheet first was ${numeric(byOrder.sheet)} s. With the proposal first it was ${numeric(byOrder.trial)} s.`)
   }else{
     const affected=draft?draft.extra.length:cfg.helped
     el('dots').innerHTML=Array.from({length:batch.n},(_,i)=>`<span class="${i<affected?'chosen':''}"></span>`).join('')

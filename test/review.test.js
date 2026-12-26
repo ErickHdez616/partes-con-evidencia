@@ -51,7 +51,7 @@ test('one stock simulation requires a unique exact code and a whole number withi
 
 test('the CLI labels a simulated stock change and refuses an unrelated item',()=>{
   const view=cli('inspect.js','X03','model','2026-12-15','--stock','HX-014R','7')
-  assert.deepEqual(view.simulatedStock,{code:'HX-014R',original:3,available:7})
+  assert.deepEqual(view.adjustedStock,{code:'HX-014R',original:3,available:7})
   assert.equal(view.total,247425)
   const failed=spawnSync(process.execPath,['inspect.js','X03','model','2026-12-15','--stock','CO-09','7'],options)
   assert.equal(failed.status,2)
@@ -101,7 +101,7 @@ test('replaying the same 39 requests at each cut isolates the effect of price da
     ['2027-01-01',39,0,0,[]]
   ])
   for(const c of cuts){
-    for(const method of [c.firstMessage,c.model,c.reference,c.simulatedStock])
+    for(const method of [c.firstMessage,c.model,c.reference,c.adjustedStock])
       assert.equal(method.suggestions+method.paused,39)
     assert.deepEqual(c.model,c.reference)
     assert.deepEqual(c.modelDiffersFromReference,[])
@@ -113,8 +113,8 @@ test('replaying the same 39 requests at each cut isolates the effect of price da
 test('removing a stock shortage per request cannot renew an expired tariff',()=>{
   assert.deepEqual(cuts[1].reasons.catalog,{affected:16,only:['L11','Y01']})
   assert.deepEqual(cuts[1].reasons.price,{affected:1,only:['R07']})
-  assert.deepEqual(cuts[1].simulatedStock,{suggestions:11,paused:28,newlyAvailable:['R04','X01','X03']})
-  assert.deepEqual(cuts[2].simulatedStock,{suggestions:0,paused:39,newlyAvailable:[]})
+  assert.deepEqual(cuts[1].adjustedStock,{suggestions:11,paused:28,newlyAvailable:['R04','X01','X03']})
+  assert.deepEqual(cuts[2].adjustedStock,{suggestions:0,paused:39,newlyAvailable:[]})
   assert.equal(cuts[2].reasons.stock.affected,3)
   assert.deepEqual(cuts[2].reasons.stock.only,[])
 })

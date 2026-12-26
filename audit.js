@@ -67,7 +67,7 @@ function comparisonAt(asOf){
    onlyFirst:ids(t=>t.firstMessage!==null&&t.model===null),
    differingAmounts:ids(t=>t.model!==null&&t.firstMessage!==null&&t.model!==t.firstMessage),
    modelDiffersFromReference:ids(t=>t.model!==t.reference),reasons,
-   simulatedStock:{...tally('stockOnly'),newlyAvailable:ids(t=>t.model===null&&t.stockOnly!==null)}}
+   adjustedStock:{...tally('stockOnly'),newlyAvailable:ids(t=>t.model===null&&t.stockOnly!==null)}}
 }
 
 function audit(args){

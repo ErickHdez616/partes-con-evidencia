@@ -27,9 +27,9 @@ function inspect(args){
     throw new Error('Use --stock CODE QUANTITY with a whole number from 0 to 999')
   const target=base.lines.find(line=>line.code===code&&line.stock!==null&&line.requested!==null)
   if(!target)throw new Error('Choose a code with a known quantity and matching unit in this request')
-  const simulatedStock={code,original:target.stock,available:Number(n)}
-  const local=withStock(catalog,code,simulatedStock.available)
-  return {...meta,simulatedStock,...check(request,proposal,local,{asOf:date})}
+  const adjustedStock={code,original:target.stock,available:Number(n)}
+  const local=withStock(catalog,code,adjustedStock.available)
+  return {...meta,adjustedStock,...check(request,proposal,local,{asOf:date})}
 }
 
 try{
